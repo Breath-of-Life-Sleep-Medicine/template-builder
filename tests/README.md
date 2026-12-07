@@ -1,9 +1,38 @@
 # Tests
 
+## Prerequistes
+
+- *Node*
+    - shell: check *Node* and npm versions
+        ```shell
+        node -v
+        npm -v
+        ```
+    - [download *Node*](https://nodejs.org/en/download)
+        - restart shell/IDE after installing 
+
+
 ## To set up node_modules
 
 ```sh
 npm install
+```
+
+### To see installed modules
+
+```sh
+npm list
+```
+- modules
+  - jest-environment-jsdom
+  - jest
+  - jquery
+- jest & jest-environment-jsdom may need to be compatible version numbers (same number)
+
+### To install a specific module version
+
+```sh
+npm install <package>@<version>
 ```
 
 ## To run all tests
