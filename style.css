@@ -85,6 +85,7 @@ input-duration * {
   text-align: right;
   border: none;
   padding: 0;
+  background-color: inherit;
 }
 .duration-container input:nth-child(1) {
   text-align: right;
