@@ -1,4 +1,4 @@
-POLYSOMNOGRAM SUMMARY REPORT: SANSA HOME SLEEP APNEA STUDY
+POLYSOMNOGRAM SUMMARY REPORT: SANSA HOME SLEEP STUDY
 Date of study: ${date}
 Referring provider: ${referring}
 Sleep provider: ${provider}
