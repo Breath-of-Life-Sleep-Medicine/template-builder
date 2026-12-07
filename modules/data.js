@@ -21,6 +21,85 @@ const Type = Object.freeze({
   STRING: Symbol('string'),
 });
 
+class Data {
+  constructor() {
+    this.data = new Map();
+  }
+  Add(type, id, value) {
+    this.data.set(id, new Item(type, value));
+  }
+  Set(id, value) {
+    this.data[id].value = value;
+  }
+  Get(id) {
+    return this.data[id].value;
+  }
+}
+
+class Item {
+  constructor(type, value, args={}) {
+    this.type = type;
+    this.value = value;
+    switch(type) {
+      case Type.NUMBER:
+        this.min = args[min];
+        this.max = args[max];
+      case Type.DURATION:
+      case Type.TIME:
+        this.precision = args[precision];
+        break;
+    }
+  }
+  Set(value) {
+    this.value = this.clean(value);
+  }
+  Get() {
+    return this.value;
+  }
+
+  // clean & return the value
+  // use clean function based on type
+  clean(value) {
+    // TODO: update DATE, TIME, DURATION to return new_value rather than directly setting the value
+    let new_value = undefined;
+    switch(this.type) {
+      case Type.NUMBER:
+        new_value = clip_number(value, this.precision, this.min, this.max);
+      case Type.DATE:
+        // change to be a new date object??
+        let value = value.split("-");
+        this.value.setYear(value[0]);
+        this.value.setMonth(value[1]-1);
+        this.value.setDate(value[2]);
+        new_value = this.value;
+      case Type.TIME:
+        if (!value) {
+          console.log(`trying to set time to non-value (${value})`);
+          value = "00:00"; // default
+        }
+        let v = value.split(":");
+        // v.map((value) => {if(isNaN(value)){console.error(`${value} is NaN`)};})
+        this.value.setHours(v[0]);
+        this.value.setMinutes(v[1]);
+        new_value = this.value;
+      case Type.DURATION:
+        this.value.set(value);
+        new_value = this.value;
+      case Type.STRING:
+        new_value = value.trim();
+    }
+    return new_value;
+  }
+}
+
+// class Number {
+//   constructor(min, max, precision) {
+//     this.min = min;
+//     this.max = max;
+//     this.precision = precision;
+//   }
+// }
+
 // default values for data objects
 let Defaults = {
   number: ({

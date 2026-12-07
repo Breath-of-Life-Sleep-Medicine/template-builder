@@ -153,3 +153,5 @@ function subtract_durations(result, l, r) {
   }
   return result;
 }
+
+console.log("SANSA loaded");

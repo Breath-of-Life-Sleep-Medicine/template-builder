@@ -12,18 +12,32 @@ $(function(){
   path_base = path_base.join('/');
 
   // once index script is loaded (load_script), load sub-form & initialize its data (load_form)
+  // load_scripts();
   load_script(key_global, load_form); // initialize data for default template
+  // console.log("keys", key_global, key);
 
   // event listeners
   formID.addEventListener("submit", submit_copy);
 
   // mutation observer - detect changes to the DOM
+  // calls initialize once form is loaded
   const config = {attributes: false, childList: true, subtree: false};
   const observer = new MutationObserver(initialize);
   observer.observe(form_container, config);
   // to stop observing
   //observer.disconnect();
 });
+
+async function load_scripts() {
+  // const fullyLoaded = Promise.all([
+  //   import("/templates/" + key_global + "/script.js"),
+  //   import("/templates/" + key + "/script.js"),
+  // ]);
+  await import("/templates/" + key_global + "/script.js");
+  await new_template_key();
+  await import("/templates/" + key + "/script.js");
+  console.log("scripts done!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+}
 
 // https://getbootstrap.com/docs/5.3/components/alerts/
 function append_alert (msg, type="secondary") {
@@ -67,8 +81,17 @@ function initialize() {
   // go through data & check for corresponding form elements
   // update form elements based on data attributes (precision, min, max)
 
+  console.log("INITIALIZE FUNCTION")
+
   let cls = document.getElementsByClassName("calculated");
   for (let elem of cls) {
+    console.log("ELEMENT", elem);
+
+    // let id = elem.id;
+    console.log(String(elem.id))
+    console.log(data[key])
+    console.log(data[key].data[String(elem.id)])
+
     if (elem.type == "text" && elem.inputMode == "numeric") {
       elem.type = "number";
       // TODO: make a precision associated with the input field in the js files; luckily or not, all the calculated fields atm are 0.1 precision
@@ -138,6 +161,7 @@ function add_onchange_listeners(ids, k=key, update_only = false) {
 }
 
 function load_script(k=key, callback=null) {
+  console.log("loading script", k)
   const on_load = () => {
     data[k].init();
     // add onchange event listeners

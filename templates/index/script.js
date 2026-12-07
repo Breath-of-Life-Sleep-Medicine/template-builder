@@ -12,9 +12,11 @@ data[key_global].data = {
   date: Defaults.date(),
   referring: Defaults.string(),
   provider: Defaults.string({value: "Mary-Alice Jaeger MD"}),
-  template: Defaults.string({value: "HST/WatchPAT"}), // default template
+  template: Defaults.string({value: "HST/SANSA"}), // default template
 };
 
 data[key_global].update = {
   template: load_form,
 }
+
+console.log("INDEX loaded");
