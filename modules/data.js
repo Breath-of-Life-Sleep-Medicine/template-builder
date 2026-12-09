@@ -65,6 +65,7 @@ class Item {
     switch(this.type) {
       case Type.NUMBER:
         new_value = clip_number(value, this.precision, this.min, this.max);
+        break;
       case Type.DATE:
         // change to be a new date object??
         let value = value.split("-");
@@ -72,6 +73,7 @@ class Item {
         this.value.setMonth(value[1]-1);
         this.value.setDate(value[2]);
         new_value = this.value;
+        break;
       case Type.TIME:
         if (!value) {
           console.log(`trying to set time to non-value (${value})`);
@@ -82,11 +84,14 @@ class Item {
         this.value.setHours(v[0]);
         this.value.setMinutes(v[1]);
         new_value = this.value;
+        break;
       case Type.DURATION:
         this.value.set(value);
         new_value = this.value;
+        break;
       case Type.STRING:
         new_value = value.trim();
+        break;
     }
     return new_value;
   }

@@ -6,7 +6,7 @@ let path_base;
 
 // document ready function (short version)
 $(function(){
-  // URL/index.html to URL
+  // https://subdomain.domain.ext/index.html to https://subdomain.domain.ext
   path_base = document.location.pathname.split('/');
   path_base.pop();
   path_base = path_base.join('/');
